@@ -2,378 +2,296 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070c">
 <title>فرار از پزشکیان | Jacket or Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  html,body{width:100%;height:100%;overflow:hidden;background:#05070c;font-family:Tahoma,"Segoe UI",sans-serif;color:#fff;user-select:none}
-  #c{position:fixed;inset:0;display:block}
-  .overlay{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:20}
-  .overlay.on{display:flex}
-  #menu{background:radial-gradient(ellipse at 30% 70%,#2a1a12 0%,#0a0a10 55%,#05070c 100%)}
-  #menu .eyebrow{font-size:clamp(14px,3.6vw,22px);color:#e9e9ee;letter-spacing:.05em;margin-bottom:6px}
-  #menu h1{font-size:clamp(52px,16vw,140px);line-height:1;font-weight:900;background:linear-gradient(180deg,#ffb347 0%,#ff7a18 55%,#e04a0a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 10px 40px rgba(255,120,20,.35);letter-spacing:-.02em}
-  #menu .latin{font-size:clamp(13px,3.4vw,20px);letter-spacing:.42em;color:#f4f4f6;margin:14px 0 30px}
-  .pill{display:inline-block;background:linear-gradient(180deg,#ff9435,#f26a0a);color:#fff;font-weight:800;font-size:clamp(18px,5vw,26px);padding:16px 54px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(255,120,20,.45)}
-  .pill:active{transform:scale(.97)}
-  .ghost{margin-top:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:16px;padding:11px 26px;border-radius:999px;cursor:pointer}
-  #disclaimer{position:fixed;right:14px;bottom:12px;font-size:11px;color:#9aa0ad;max-width:60vw;text-align:right}
-  #hud{position:fixed;inset:0;pointer-events:none;display:none;z-index:10}
+  html,body{width:100%;height:100%;overflow:hidden;background:#05070c;color:#f4efe6;
+    font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;user-select:none;overscroll-behavior:none}
+  canvas#c{position:fixed;inset:0;display:block;width:100%;height:100%}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+    padding:16px;z-index:20}
+  .screen.on{display:flex}
+  .veil{background:radial-gradient(120% 90% at 50% 40%,rgba(6,9,16,.35) 0%,rgba(4,6,11,.82) 62%,#04060b 100%)}
+
+  /* loading */
+  #load{background:#04060b;z-index:60;gap:18px}
+  #load .brand{font-size:clamp(22px,6vw,38px);font-weight:900;letter-spacing:.02em;color:#ff8a3d;
+    text-shadow:0 0 26px rgba(255,120,40,.35)}
+  #load .sub{font-size:13px;color:#94a3b8;letter-spacing:.14em}
+  #load .bar{width:min(78vw,420px);height:6px;border-radius:99px;background:#141a26;overflow:hidden}
+  #load .bar i{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#ff5f2e,#ffb15c);transition:width .25s ease}
+  #load .pct{font-size:12px;color:#7d8ba3;font-variant-numeric:tabular-nums}
+  #load .hint{position:absolute;bottom:22px;font-size:11px;color:#5c687c;text-align:center;padding:0 20px;line-height:1.8}
+
+  /* menu */
+  #menu{justify-content:flex-start;padding:0}
+  #menu .shade{position:absolute;inset:0;z-index:-1;background:
+    linear-gradient(90deg,rgba(4,6,11,.94) 0%,rgba(4,6,11,.72) 34%,rgba(4,6,11,.18) 62%,rgba(4,6,11,.55) 100%),
+    radial-gradient(80% 70% at 20% 50%,rgba(255,110,40,.12),transparent 70%)}
+  .menu-wrap{width:min(96vw,980px);height:100%;display:flex;flex-direction:column;justify-content:center;
+    align-items:flex-start;padding:clamp(14px,4vw,52px);gap:clamp(8px,1.6vh,18px)}
+  .menu-eyebrow{font-size:clamp(11px,1.5vw,14px);letter-spacing:.42em;color:#b8c2d4;opacity:.9}
+  .title{font-weight:900;line-height:.92;font-size:clamp(34px,8.4vw,86px);color:#ffe9d2;
+    text-shadow:0 6px 32px rgba(0,0,0,.65)}
+  .title .big{display:block;color:#ff7a33;font-size:clamp(44px,11vw,116px);
+    text-shadow:0 8px 40px rgba(255,110,40,.35),0 2px 0 rgba(255,190,120,.25)}
+  .title .latin{display:block;font-size:clamp(12px,2.1vw,18px);letter-spacing:.34em;color:#cbd5e1;
+    font-weight:600;margin-top:10px}
+  .menu-list{display:flex;flex-direction:column;gap:9px;margin-top:clamp(4px,1.4vh,16px);width:min(86vw,340px)}
+  .btn{font-family:inherit;font-size:clamp(13px,2.1vw,17px);font-weight:700;color:#f6efe5;
+    background:linear-gradient(180deg,rgba(30,38,52,.86),rgba(16,21,30,.9));
+    border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 18px;text-align:right;
+    display:flex;align-items:center;gap:10px;cursor:pointer;transition:transform .12s,border-color .18s,background .18s;
+    backdrop-filter:blur(6px);width:100%}
+  .btn:hover,.btn:focus-visible{border-color:rgba(255,140,70,.6);background:linear-gradient(180deg,rgba(52,34,22,.9),rgba(24,18,14,.92));transform:translateY(-1px);outline:none}
+  .btn .ic{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto;
+    background:rgba(255,140,70,.14);color:#ffb278;font-size:13px}
+  .btn.primary{background:linear-gradient(180deg,#ff8a3d,#e75a1c);border-color:#ffb27a;color:#1b0d05;
+    box-shadow:0 12px 34px rgba(231,90,28,.35)}
+  .btn.primary .ic{background:rgba(0,0,0,.16);color:#2a1206}
+  .menu-foot{display:flex;align-items:center;gap:10px;margin-top:clamp(6px,1.6vh,18px)}
+  .round{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+    background:rgba(14,18,26,.72);color:#e6edf6;display:grid;place-items:center;cursor:pointer;font-size:16px;
+    backdrop-filter:blur(6px);transition:.18s}
+  .round:hover{border-color:rgba(255,140,70,.7);color:#ffb278}
+  .disclaimer{position:absolute;bottom:clamp(10px,2vh,18px);left:0;right:0;text-align:center;
+    font-size:clamp(9px,1.4vw,12px);color:#8b97a9;padding:0 24px;line-height:1.9}
+
+  /* modal */
+  .panel{width:min(94vw,560px);max-height:88vh;overflow:auto;background:rgba(10,14,20,.94);
+    border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+  .panel h2{font-size:20px;font-weight:800;margin-bottom:14px;color:#ffcf9f}
+  .panel p,.panel li{font-size:13.5px;line-height:2;color:#cbd5e3}
+  .panel ul{padding-right:18px;margin:6px 0}
+  .panel kbd{background:#1c2430;border:1px solid #2b3648;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:12px;color:#ffd8b3}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .row:last-of-type{border-bottom:0}
+  .row .lab{font-size:13.5px;color:#e6edf6}
+  .seg{display:flex;gap:6px;background:#141b26;border-radius:11px;padding:4px}
+  .seg button{font-family:inherit;font-size:12.5px;color:#aeb9c9;background:transparent;border:0;border-radius:8px;
+    padding:7px 13px;cursor:pointer}
+  .seg button.act{background:#ff8a3d;color:#1a0d05;font-weight:700}
+  .panel .close{margin-top:18px}
+  .recs{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .rec{display:flex;justify-content:space-between;background:#121926;border:1px solid #232e3f;border-radius:12px;padding:11px 14px;font-size:13px}
+  .rec b{color:#ffb278}
+
+  /* hud */
+  #hud{position:fixed;inset:0;z-index:10;display:none;pointer-events:none}
   #hud.on{display:block}
-  #stats{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;font-size:13px}
-  #stats span{background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px}
-  #obj{position:absolute;top:46px;right:12px;background:rgba(0,0,0,.45);padding:7px 14px;border-radius:12px;font-size:14px}
-  #hint{position:absolute;bottom:130px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 18px;border-radius:999px;font-size:15px;display:none}
-  #frost{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,rgba(180,220,255,0) 45%,rgba(150,200,255,.55) 100%);opacity:0;transition:opacity .4s}
-  #touch{position:fixed;inset:0;display:none;z-index:12}
-  #joy{position:absolute;left:24px;bottom:30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25)}
-  #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.55)}
-  .tbtn{position:absolute;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
-  #bRun{right:26px;bottom:120px;background:rgba(255,140,40,.35)}
-  #bUse{right:110px;bottom:44px;background:rgba(255,255,255,.25)}
-  #caught{background:rgba(20,6,4,.86)}
-  #caught h2{font-size:clamp(44px,13vw,110px);color:#ff6a4a;font-weight:900;text-shadow:0 0 30px rgba(255,90,60,.5)}
-  #caught p{margin-top:10px;color:#f0d8d2}
-  #win{background:rgba(4,10,20,.9)}
-  #win h2{font-size:clamp(30px,8vw,54px);color:#8fd0ff;margin-bottom:14px}
-  #win p{max-width:560px;line-height:2;font-size:16px;color:#e6eef7;padding:0 22px}
-  #win small{display:block;margin-top:18px;color:#9fb4c9;line-height:1.9;font-size:13px}
-  .btn2{margin-top:22px;background:#fff;color:#111;border:0;font-weight:800;font-size:17px;padding:13px 40px;border-radius:999px;cursor:pointer}
-  #guide{background:rgba(4,7,12,.94);padding:0 22px}
-  #guide h2{color:#ff8c2a;font-size:28px;margin-bottom:14px}
-  #guide p{line-height:2;font-size:15px;color:#dfe4ec;max-width:560px}
+  .hud-top{position:absolute;top:max(12px,env(safe-area-inset-top));left:12px;right:12px;display:flex;gap:10px;
+    align-items:flex-start;justify-content:space-between}
+  .meters{display:flex;flex-direction:column;gap:7px;width:min(38vw,210px)}
+  .meter{background:rgba(8,12,18,.62);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:7px 10px;
+    backdrop-filter:blur(5px)}
+  .meter .t{display:flex;justify-content:space-between;font-size:10px;color:#a9b6c8;letter-spacing:.04em;margin-bottom:5px}
+  .meter .b{height:5px;border-radius:99px;background:#1b2430;overflow:hidden}
+  .meter .b i{display:block;height:100%;width:50%;border-radius:99px;transition:width .18s linear}
+  #tbar i{background:linear-gradient(90deg,#38bdf8,#f97316)}
+  #sbar i{background:linear-gradient(90deg,#22c55e,#a3e635)}
+  .hud-right{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+  .chip{background:rgba(8,12,18,.66);border:1px solid rgba(255,255,255,.1);border-radius:10px;
+    padding:6px 11px;font-size:12px;color:#dfe8f3;font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}
+  .chip b{color:#ffb278;font-weight:800}
+  .obj{max-width:46vw;background:rgba(8,12,18,.66);border:1px solid rgba(255,255,255,.1);border-radius:10px;
+    padding:7px 11px;font-size:11.5px;color:#c7d2e0;text-align:right;line-height:1.7}
+  .cross{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;
+    background:rgba(255,255,255,.55);box-shadow:0 0 0 1px rgba(0,0,0,.4);transition:.15s}
+  .cross.act{width:16px;height:16px;margin:-8px 0 0 -8px;background:transparent;border:2px solid #ffb278}
+  #prompt{position:absolute;left:50%;bottom:24%;transform:translateX(-50%);font-size:13px;color:#fff;
+    background:rgba(10,14,20,.8);border:1px solid rgba(255,180,120,.5);border-radius:10px;padding:7px 14px;
+    display:none;white-space:nowrap}
+  #prompt.on{display:block}
+  #subs{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);width:min(88vw,620px);text-align:center;
+    display:flex;flex-direction:column;gap:6px;align-items:center}
+  .sub{font-size:clamp(13px,2.4vw,19px);font-weight:700;color:#fff;background:rgba(6,9,14,.62);
+    padding:6px 14px;border-radius:10px;text-shadow:0 2px 10px #000;animation:subIn .28s ease both}
+  .sub.small{font-size:clamp(11px,1.9vw,14px);color:#ffd8b3;font-weight:600}
+  @keyframes subIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  #vign{position:absolute;inset:0;box-shadow:inset 0 0 160px 40px rgba(0,0,0,.72);opacity:.85;transition:.4s}
+  #vign.danger{box-shadow:inset 0 0 190px 60px rgba(120,0,0,.55)}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .18s}
+
+  /* touch */
+  #touch{position:fixed;inset:0;z-index:12;display:none}
+  #touch.on{display:block}
+  .stick{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));
+    width:132px;height:132px;border-radius:50%;background:rgba(10,15,22,.34);
+    border:1px solid rgba(255,255,255,.16);touch-action:none}
+  .stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;
+    background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.4);transition:transform .05s}
+  .tbtn{position:absolute;border-radius:50%;background:rgba(12,18,26,.55);border:1px solid rgba(255,255,255,.22);
+    color:#f3f7fc;font-family:inherit;font-size:12px;font-weight:700;display:grid;place-items:center;
+    touch-action:none;backdrop-filter:blur(4px)}
+  .tbtn:active{background:rgba(255,138,61,.45)}
+  #tE{right:max(18px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 96px);width:78px;height:78px;font-size:14px}
+  #tRun{right:calc(max(18px,env(safe-area-inset-right)) + 96px);bottom:calc(max(18px,env(safe-area-inset-bottom)) + 8px);width:60px;height:60px}
+  #tPause{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+    width:38px;height:38px;border-radius:50%;background:rgba(12,18,26,.6);border:1px solid rgba(255,255,255,.18);
+    color:#dbe4ef;font-size:14px;display:grid;place-items:center;pointer-events:auto}
+
+  /* end screens */
+  #pause,#win,#lose{background:rgba(4,6,11,.86);backdrop-filter:blur(7px)}
+  .ends{width:min(92vw,520px);background:rgba(11,15,22,.96);border:1px solid rgba(255,255,255,.13);
+    border-radius:22px;padding:26px;text-align:center;box-shadow:0 30px 90px #000}
+  .ends h1{font-size:clamp(24px,6vw,38px);font-weight:900;margin-bottom:8px}
+  .ends.win h1{color:#7ee787}
+  .ends.lose h1{color:#ff8a7a}
+  .ends .msg{font-size:13.5px;color:#b9c5d6;line-height:2;margin-bottom:14px}
+  .ends .stats{display:flex;gap:8px;justify-content:center;margin:14px 0 18px;flex-wrap:wrap}
+  .stat{background:#141b26;border:1px solid #243043;border-radius:12px;padding:9px 14px;font-size:12px;color:#9fb0c6}
+  .stat b{display:block;color:#ffe0bf;font-size:15px;margin-top:3px}
+  .ends .actions{display:flex;flex-direction:column;gap:8px}
+  @media (max-height:430px){
+    .menu-wrap{gap:6px;padding:10px 18px}
+    .title{font-size:clamp(26px,7vw,46px)}
+    .title .big{font-size:clamp(34px,9vw,60px)}
+    .btn{padding:9px 14px}
+    .disclaimer{font-size:9px;bottom:6px}
+  }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="frost"></div>
+
+<div id="load" class="screen on">
+  <div class="brand">فرار از پزشکیان</div>
+  <div class="sub">JACKET OR RUN</div>
+  <div class="bar"><i id="lbar"></i></div>
+  <div class="pct" id="lpct">۰٪</div>
+  <div class="hint">در حال آماده‌سازی خانه‌ی برفی…</div>
+</div>
+
+<div id="menu" class="screen">
+  <div class="shade"></div>
+  <div class="menu-wrap">
+    <div class="menu-eyebrow">— یک شب سرد زمستانی —</div>
+    <div class="title">— فرار از —<span class="big">پزشکیان</span><span class="latin">JACKET OR RUN</span></div>
+    <div class="menu-list">
+      <button class="btn primary" data-act="start"><span class="ic">▶</span> شروع بازی</button>
+      <button class="btn" data-act="help"><span class="ic">؟</span> راهنمای بازی</button>
+      <button class="btn" data-act="settings"><span class="ic">⚙</span> تنظیمات</button>
+      <button class="btn" data-act="records"><span class="ic">★</span> رکوردها</button>
+    </div>
+    <div class="menu-foot">
+      <button class="round" data-act="sound" id="sndBtn" title="صدا">🔊</button>
+      <button class="round" data-act="full" title="تمام‌صفحه">⛶</button>
+    </div>
+  </div>
+  <div class="disclaimer">این بازی طنز و خیالی است. همه‌ی دیالوگ‌ها ساختگی‌اند.</div>
+</div>
+
+<div id="help" class="screen veil">
+  <div class="panel">
+    <h2>راهنمای بازی</h2>
+    <p>شب برفی است و خانه سرد است. بدنت دارد یخ می‌زند. بخاری را روشن کن تا گرم شوی، ولی صدای بخاری و روشنایی‌اش او را جذب می‌کند.</p>
+    <ul>
+      <li>کلید خروج را پیدا کن و از در حیاط فرار کن.</li>
+      <li>در کمد قایم شو تا از دیدش خارج شوی.</li>
+      <li>چای بخوری بدنت گرم می‌شود.</li>
+      <li>کاپشن را برداری، سرما کمتر اذیتت می‌کند.</li>
+      <li>اگر بگیردت، کاپشن اجباری! و از اول شروع می‌کنی.</li>
+    </ul>
+    <p style="margin-top:10px"><b>کیبورد:</b> <kbd>WASD</kbd> حرکت، <kbd>ماوس</kbd> نگاه، <kbd>Shift</kbd> دویدن، <kbd>E</kbd> تعامل، <kbd>Esc</kbd> توقف.</p>
+    <p><b>گوشی:</b> جوی‌استیک برای حرکت، کشیدن انگشت روی صفحه برای نگاه، دکمه‌ی «تعامل» و «دویدن».</p>
+    <button class="btn primary close" data-act="close">فهمیدم</button>
+  </div>
+</div>
+
+<div id="settings" class="screen veil">
+  <div class="panel">
+    <h2>تنظیمات</h2>
+    <div class="row"><span class="lab">کیفیت گرافیک</span>
+      <div class="seg" data-set="quality"><button data-v="low">سبک</button><button data-v="med" class="act">متوسط</button><button data-v="high">بالا</button></div>
+    </div>
+    <div class="row"><span class="lab">حساسیت نگاه</span>
+      <div class="seg" data-set="sens"><button data-v="low">کم</button><button data-v="med" class="act">متوسط</button><button data-v="high">زیاد</button></div>
+    </div>
+    <div class="row"><span class="lab">صدا</span>
+      <div class="seg" data-set="sound"><button data-v="on" class="act">روشن</button><button data-v="off">خاموش</button></div>
+    </div>
+    <div class="row"><span class="lab">لرزش دوربین</span>
+      <div class="seg" data-set="shake"><button data-v="on" class="act">روشن</button><button data-v="off">خاموش</button></div>
+    </div>
+    <button class="btn primary close" data-act="close">بستن</button>
+  </div>
+</div>
+
+<div id="records" class="screen veil">
+  <div class="panel">
+    <h2>رکوردها</h2>
+    <div id="recList" class="recs"></div>
+    <button class="btn primary close" data-act="close">بستن</button>
+  </div>
+</div>
 
 <div id="hud">
-  <div id="stats"><span id="sTimer">⏱ 00:00</span><span id="sTemp">🌡 ۳۷°</span></div>
-  <div id="obj">هدف: چراغ‌های خانه خاموش است. راهی برای گرم کردن پیدا کن.</div>
-  <div id="hint"></div>
+  <div class="hud-top">
+    <div class="meters">
+      <div class="meter"><div class="t"><span>دمای بدن</span><span id="tval">۳۶°</span></div><div class="b" id="tbar"><i></i></div></div>
+      <div class="meter"><div class="t"><span>استقامت</span><span id="sval">۱۰۰٪</span></div><div class="b" id="sbar"><i></i></div></div>
+    </div>
+    <div class="hud-right">
+      <div class="chip">⏱ <b id="clock">۰:۰۰</b></div>
+      <div class="obj" id="objective">کلید خروج را پیدا کن</div>
+    </div>
+  </div>
+  <div class="cross" id="cross"></div>
+  <div id="prompt"></div>
+  <div id="subs"></div>
+  <div id="vign"></div>
+  <div id="flash"></div>
 </div>
 
 <div id="touch">
-  <div id="joy"><div id="knob"></div></div>
-  <div id="bRun" class="tbtn">دویدن</div>
-  <div id="bUse" class="tbtn">E</div>
+  <div class="stick" id="stick"><i id="knob"></i></div>
+  <button class="tbtn" id="tE">تعامل</button>
+  <button class="tbtn" id="tRun">دویدن</button>
+  <button id="tPause">⏸</button>
 </div>
 
-<div id="menu" class="overlay on">
-  <div class="eyebrow">— فرار از —</div>
-  <h1>پزشکیان</h1>
-  <div class="latin">JACKET OR RUN</div>
-  <button class="pill" id="startBtn">▶ شروع بازی</button>
-  <button class="ghost" id="guideBtn">راهنمای بازی</button>
-  <div id="disclaimer">این بازی طنز و خیالی است. همه‌ی دیالوگ‌ها ساختگی‌اند. ❄</div>
+<div id="pause" class="screen">
+  <div class="ends">
+    <h1>توقف</h1>
+    <div class="msg">نفس بگیر. خانه هنوز سرد است.</div>
+    <div class="actions">
+      <button class="btn primary" data-act="resume">ادامه</button>
+      <button class="btn" data-act="restart">شروع مجدد</button>
+      <button class="btn" data-act="menu">منوی اصلی</button>
+    </div>
+  </div>
 </div>
 
-<div id="guide" class="overlay">
-  <h2>راهنمای بازی</h2>
-  <p>نیمه‌شب سرد وارد خانه‌ای شده‌ای. بخاری خاموش است و هرچه می‌گذرد سردتر می‌شوی.
-  بخاری را روشن کن تا خانه گرم شود، اما روشن کردنش بازرس را بیدار می‌کند و یک کلید در گوشه‌ای از خانه ظاهر می‌شود.
-  کلید را بردار و سریع از در خروجی فرار کن. اگر بازرس بگیردت، کاپشن اجباری در انتظارت است!
-  <br><br>
-  کیبورد: WASD راه رفتن، ماوس چرخش نگاه، Shift دویدن، E تعامل.
-  موبایل: جوی‌استیک حرکت، کشیدن انگشت روی صفحه چرخش نگاه، دکمه‌ی E برای تعامل.</p>
-  <button class="btn2" id="backBtn">باشه</button>
+<div id="win" class="screen">
+  <div class="ends win">
+    <h1>فرار کردی!</h1>
+    <div class="msg">از حیاط برفی بیرون زدی. کاپشن مال خودت ماند.</div>
+    <div class="stats" id="winStats"></div>
+    <div class="actions">
+      <button class="btn primary" data-act="again">یک بار دیگر</button>
+      <button class="btn" data-act="menu">منوی اصلی</button>
+    </div>
+  </div>
 </div>
 
-<div id="caught" class="overlay">
-  <h2>کاپشن اجباری!</h2>
-  <p>بازرس گرفتت و کاپشن پشمی را تن‌ات کرد. بازرس: «سرما خوردی‌ها!»</p>
-  <button class="btn2" id="retryBtn">تلاش دوباره</button>
+<div id="lose" class="screen">
+  <div class="ends lose">
+    <h1>کاپشن اجباری!</h1>
+    <div class="msg">گرفتت. کاپشن را تن تو کرد و رفت. از سرما بیدار می‌شوی…</div>
+    <div class="stats" id="loseStats"></div>
+    <div class="actions">
+      <button class="btn primary" data-act="again">شروع مجدد</button>
+      <button class="btn" data-act="menu">منوی اصلی</button>
+    </div>
+  </div>
 </div>
 
-<div id="win" class="overlay">
-  <h2>فرار کردی!</h2>
-  <p id="endStory"></p>
-  <small id="endStats"></small>
-  <button class="btn2" id="againBtn">دوباره بازی کن</button>
-</div>
-
-<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
-<script>
-(function(){
-"use strict";
-const canvas = document.getElementById("c");
-const renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x0a0d16);
-scene.fog = new THREE.Fog(0x0a0d16, 10, 26);
-
-const camera = new THREE.PerspectiveCamera(72, window.innerWidth/window.innerHeight, 0.05, 60);
-camera.rotation.order = "YXZ";
-
-const ROOM = {x:7, z:6, h:3.2};
-
-const ambient = new THREE.AmbientLight(0x36415e, 0.55);
-scene.add(ambient);
-const moon = new THREE.DirectionalLight(0x8fb6ff, 0.35);
-moon.position.set(-4, 8, 4);
-scene.add(moon);
-const heaterLight = new THREE.PointLight(0xff8a3c, 0, 12, 2);
-heaterLight.position.set(-4.5, 1.0, -4.4);
-scene.add(heaterLight);
-const lampLight = new THREE.PointLight(0xffd9a0, 0.0, 14, 2);
-lampLight.position.set(0, 2.6, 0);
-scene.add(lampLight);
-
-const mFloor = new THREE.MeshStandardMaterial({color:0x4a3626, roughness:.9});
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.x*2, ROOM.z*2), mFloor);
-floor.rotation.x = -Math.PI/2;
-scene.add(floor);
-const mWall = new THREE.MeshStandardMaterial({color:0x4a4f63, roughness:.95});
-function wall(w,h,d,x,y,z){ const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mWall); m.position.set(x,y,z); scene.add(m); return m; }
-wall(ROOM.x*2, ROOM.h, .2, 0, ROOM.h/2, -ROOM.z);
-wall(ROOM.x*2, ROOM.h, .2, 0, ROOM.h/2, ROOM.z);
-wall(.2, ROOM.h, ROOM.z*2, -ROOM.x, ROOM.h/2, 0);
-wall(.2, ROOM.h, ROOM.z*2, ROOM.x, ROOM.h/2, 0);
-const ceil = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.x*2, ROOM.z*2), new THREE.MeshStandardMaterial({color:0x2a2e3d}));
-ceil.rotation.x = Math.PI/2; ceil.position.y = ROOM.h; scene.add(ceil);
-
-const rug = new THREE.Mesh(new THREE.PlaneGeometry(7, 4.6), new THREE.MeshStandardMaterial({color:0x7a1f24, roughness:.8}));
-rug.rotation.x = -Math.PI/2; rug.position.set(0.5, .01, 1.2); scene.add(rug);
-const rugBorder = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.6), new THREE.MeshStandardMaterial({color:0x1d2a4a}));
-rugBorder.rotation.x = -Math.PI/2; rugBorder.position.set(0.5, .02, 1.2); scene.add(rugBorder);
-
-const winPane = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.6), new THREE.MeshBasicMaterial({color:0x1d3a66}));
-winPane.position.set(-6.88, 1.9, 1.5); winPane.rotation.y = Math.PI/2; scene.add(winPane);
-
-const heater = new THREE.Group();
-const hb = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.15, 0.42), new THREE.MeshStandardMaterial({color:0x8a8f99, metalness:.6, roughness:.4}));
-hb.position.y = 0.7; heater.add(hb);
-const hg = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.62), new THREE.MeshBasicMaterial({color:0x331a10}));
-hg.position.set(0, 0.78, 0.216); heater.add(hg);
-heater.position.set(-4.6, 0, -4.6);
-scene.add(heater);
-
-const table = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 1.1), new THREE.MeshStandardMaterial({color:0x5a3b22}));
-table.position.set(-2.0, 0.75, -5.0); scene.add(table);
-const tlegs = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.72, 0.7), new THREE.MeshStandardMaterial({color:0x3a2412}));
-tlegs.position.set(-2.0, 0.36, -5.0); scene.add(tlegs);
-const samovar = new THREE.Group();
-const sb = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.3, 0.6, 16), new THREE.MeshStandardMaterial({color:0xc9a227, metalness:.8, roughness:.25}));
-sb.position.y = 0.3; samovar.add(sb);
-const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.3,8), new THREE.MeshStandardMaterial({color:0xc9a227, metalness:.8, roughness:.25}));
-spout.position.set(0.3,0.42,0); spout.rotation.z=-0.7; samovar.add(spout);
-samovar.position.set(-2.4, 0.8, -5.0); scene.add(samovar);
-
-const sofa = new THREE.Group();
-const sm = new THREE.MeshStandardMaterial({color:0x6a2d3a, roughness:.9});
-const s1 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.45, 1.0), sm); s1.position.y = 0.3; sofa.add(s1);
-const s2 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.7, 0.28), sm); s2.position.set(0, 0.75, -0.42); sofa.add(s2);
-sofa.position.set(3.8, 0, -2.5); scene.add(sofa);
-
-const ward = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.2, 0.75), new THREE.MeshStandardMaterial({color:0x5b3a22}));
-ward.position.set(5.9, 1.1, 2.8); scene.add(ward);
-
-const door = new THREE.Mesh(new THREE.BoxGeometry(1.25, 2.25, 0.14), new THREE.MeshStandardMaterial({color:0x6b3c1c}));
-door.position.set(0, 1.125, -5.9); scene.add(door);
-const doorKnob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), new THREE.MeshStandardMaterial({color:0xd9b04a, metalness:.8}));
-doorKnob.position.set(0.42, 1.15, -5.8); scene.add(doorKnob);
-
-const keyMesh = new THREE.Group();
-const km = new THREE.MeshStandardMaterial({color:0xffd84a, metalness:.7, roughness:.25, emissive:0x553d00});
-const kb = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.26, 0.05), km); keyMesh.add(kb);
-const kr = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.035, 8, 16), km); kr.position.y = 0.19; keyMesh.add(kr);
-const keyLight = new THREE.PointLight(0xffd86a, 0.9, 3.5, 2); keyMesh.add(keyLight);
-keyMesh.visible = false;
-scene.add(keyMesh);
-
-function makeInspector(){
-  const g = new THREE.Group();
-  const skin = new THREE.MeshStandardMaterial({color:0xe0b48f, roughness:.7});
-  const jacket = new THREE.MeshStandardMaterial({color:0x1c2330, roughness:.65});
-  const shirt = new THREE.MeshStandardMaterial({color:0xf2f2f2, roughness:.8});
-  const grey = new THREE.MeshStandardMaterial({color:0xb9bcc2, roughness:.9});
-  const dark = new THREE.MeshStandardMaterial({color:0x15171c, roughness:.8});
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.42, 1.05, 16), jacket); body.position.y = 0.95; g.add(body);
-  const vee = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.55, 3), shirt); vee.position.set(0, 1.2, 0.3); vee.rotation.x = 0.15; vee.scale.z = 0.25; g.add(vee);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 16), skin); head.position.y = 1.82; head.scale.set(1, 1.08, 1); g.add(head);
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(0.345, 20, 12, 0, Math.PI*2, 0, Math.PI*0.45), grey); hair.position.y = 1.86; g.add(hair);
-  const beard = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.12), grey); beard.position.set(0, 1.62, 0.28); g.add(beard);
-  const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), dark); eyeL.position.set(-0.13, 1.86, 0.31); g.add(eyeL);
-  const eyeR = eyeL.clone(); eyeR.position.x = 0.13; g.add(eyeR);
-  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.025, 8, 14, Math.PI), dark); smile.position.set(0, 1.68, 0.3); smile.rotation.z = Math.PI; g.add(smile);
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), skin); nose.position.set(0, 1.76, 0.34); g.add(nose);
-  const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.75, 10), dark); legL.position.set(-0.16, 0.38, 0); g.add(legL);
-  const legR = legL.clone(); legR.position.x = 0.16; g.add(legR);
-  const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.75, 10), jacket); armL.position.set(-0.42, 1.0, 0.05); armL.rotation.z = 0.25; g.add(armL);
-  const armR = armL.clone(); armR.position.x = 0.42; armR.rotation.z = -0.25; g.add(armR);
-  return g;
-}
-const inspector = makeInspector();
-inspector.visible = false;
-scene.add(inspector);
-
-const S = { mode:"menu", yaw:Math.PI, pitch:0, px:2, pz:4, temp:37, elapsed:0,
-  heaterOn:false, keySpawned:false, hasKey:false, inspectorOn:false, spawnAt:0,
-  caught:false, sprint:false, cold:false, bob:0, insSpeed:1.55 };
-
-const keySpots = [[4.6,0.2,1.6],[-4.2,0.2,2.6],[5.0,0.2,-3.4],[-3.0,0.95,-5.0],[0.0,0.2,0.0]];
-const keys = {};
-addEventListener("keydown", e=>{ keys[e.code]=true; if(e.code==="KeyE") interact(); if(e.code==="ShiftLeft") S.sprint=true; });
-addEventListener("keyup", e=>{ keys[e.code]=false; if(e.code==="ShiftLeft") S.sprint=false; });
-
-let locked=false;
-canvas.addEventListener("click", ()=>{ if(S.mode==="play" && !isTouch && !locked){ canvas.requestPointerLock && canvas.requestPointerLock(); } });
-document.addEventListener("pointerlockchange", ()=>{ locked = document.pointerLockElement===canvas; });
-document.addEventListener("mousemove", e=>{
-  if(S.mode!=="play" || !locked) return;
-  S.yaw -= e.movementX*0.0024;
-  S.pitch = Math.max(-1.2, Math.min(1.2, S.pitch - e.movementY*0.0024));
-});
-
-const isTouch = ("ontouchstart" in window) || (navigator.maxTouchPoints>0);
-const touchEl = document.getElementById("touch");
-const joy = document.getElementById("joy"), knob = document.getElementById("knob");
-let joyId=null, joyX=0, joyY=0, lookId=null, lookX=0, lookY=0;
-if(isTouch){
-  joy.addEventListener("touchstart", e=>{ e.preventDefault(); const t=e.changedTouches[0]; joyId=t.identifier; const r=joy.getBoundingClientRect(); joyX=(t.clientX-r.left-r.width/2)/(r.width/2); joyY=(t.clientY-r.top-r.height/2)/(r.height/2); }, {passive:false});
-  joy.addEventListener("touchmove", e=>{ e.preventDefault(); for(const t of e.changedTouches){ if(t.identifier===joyId){ const r=joy.getBoundingClientRect(); joyX=(t.clientX-r.left-r.width/2)/(r.width/2); joyY=(t.clientY-r.top-r.height/2)/(r.height/2); const l=Math.hypot(joyX,joyY); if(l>1){joyX/=l;joyY/=l;} knob.style.transform="translate("+(joyX*35)+"px,"+(joyY*35)+"px)"; } } }, {passive:false});
-  const endJoy = e=>{ for(const t of e.changedTouches){ if(t.identifier===joyId){ joyId=null; joyX=0; joyY=0; knob.style.transform="translate(0,0)"; } } };
-  joy.addEventListener("touchend", endJoy); joy.addEventListener("touchcancel", endJoy);
-  canvas.addEventListener("touchstart", e=>{ if(S.mode!=="play") return; const t=e.changedTouches[0]; lookId=t.identifier; lookX=t.clientX; lookY=t.clientY; }, {passive:true});
-  canvas.addEventListener("touchmove", e=>{ if(lookId===null) return; for(const t of e.changedTouches){ if(t.identifier===lookId){ const dx=t.clientX-lookX, dy=t.clientY-lookY; lookX=t.clientX; lookY=t.clientY; S.yaw -= dx*0.006; S.pitch = Math.max(-1.1, Math.min(1.1, S.pitch - dy*0.005)); } } }, {passive:true});
-  const endLook = e=>{ for(const t of e.changedTouches){ if(t.identifier===lookId) lookId=null; } };
-  canvas.addEventListener("touchend", endLook); canvas.addEventListener("touchcancel", endLook);
-  const bRun=document.getElementById("bRun"), bUse=document.getElementById("bUse");
-  bRun.addEventListener("touchstart", e=>{ e.preventDefault(); S.sprint=true; }, {passive:false});
-  bRun.addEventListener("touchend", e=>{ e.preventDefault(); S.sprint=false; }, {passive:false});
-  bUse.addEventListener("touchstart", e=>{ e.preventDefault(); interact(); }, {passive:false});
-}
-
-const $ = id=>document.getElementById(id);
-const menu=$("menu"), guide=$("guide"), caught=$("caught"), win=$("win"), hud=$("hud"), frost=$("frost"), hint=$("hint"), obj=$("obj"), sTemp=$("sTemp"), sTimer=$("sTimer");
-const fa = n => String(n).replace(/\d/g, d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
-
-$("startBtn").onclick = ()=>{ menu.classList.remove("on"); startGame(); };
-$("guideBtn").onclick = ()=>{ guide.classList.add("on"); };
-$("backBtn").onclick = ()=>{ guide.classList.remove("on"); };
-$("retryBtn").onclick = ()=>{ caught.classList.remove("on"); startGame(); };
-$("againBtn").onclick = ()=>{ win.classList.remove("on"); startGame(); };
-
-function startGame(){
-  S.mode="play"; S.yaw=Math.PI; S.pitch=0; S.px=2; S.pz=4; S.temp=37; S.elapsed=0;
-  S.heaterOn=false; S.keySpawned=false; S.hasKey=false; S.inspectorOn=false; S.caught=false; S.sprint=false;
-  heaterLight.intensity=0; hg.material.color.setHex(0x331a10); lampLight.intensity=0;
-  keyMesh.visible=false; inspector.visible=false;
-  ambient.intensity=0.55; obj.textContent="هدف: چراغ‌های خانه خاموش است. راهی برای گرم کردن پیدا کن.";
-  hud.classList.add("on");
-  if(isTouch) touchEl.style.display="block";
-  if(!isTouch && canvas.requestPointerLock) canvas.requestPointerLock();
-}
-function spawnKey(){
-  const i = Math.floor(Math.random()*keySpots.length);
-  const p = keySpots[i];
-  keyMesh.position.set(p[0], p[1], p[2]); keyMesh.visible=true; S.keySpawned=true;
-}
-function turnHeaterOn(){
-  S.heaterOn=true; heaterLight.intensity=1.6; lampLight.intensity=0.5;
-  hg.material.color.setHex(0xff7a22); ambient.intensity=0.7;
-  spawnKey();
-  S.inspectorOn=true; S.spawnAt=S.elapsed+3;
-  inspector.visible=true; inspector.position.set(0,0,-4.8);
-  obj.textContent="هدف: کلیدی در خانه ظاهر شد. پیدایش کن و فرار کن!";
-}
-function interact(){
-  if(S.mode!=="play") return;
-  const dx=(x,z)=>Math.hypot(x-S.px, z-S.pz);
-  if(!S.heaterOn && dx(-4.6,-4.6)<2.2){ turnHeaterOn(); return; }
-  if(S.keySpawned && !S.hasKey && dx(keyMesh.position.x, keyMesh.position.z)<1.6){
-    S.hasKey=true; keyMesh.visible=false; obj.textContent="هدف: کلید را داری. از در خروجی فرار کن!";
-    return;
-  }
-  if(dx(0,-5.8)<2.0){
-    if(S.hasKey && S.heaterOn) endGame(true);
-    else { obj.textContent = S.heaterOn ? "هدف: اول باید کلید را پیدا کنی." : "هدف: در قفل است. اول باید خانه گرم شود."; }
-  }
-}
-function endGame(won){
-  S.mode = won ? "won" : "caught";
-  hud.classList.remove("on"); touchEl.style.display="none"; frost.style.opacity=0;
-  if(document.exitPointerLock) document.exitPointerLock();
-  if(won){
-    const m=Math.floor(S.elapsed/60), s=Math.floor(S.elapsed%60);
-    $("endStory").textContent = "از در بیرون زدی و هوای سرد کوچه را نفس کشیدی. بازرس از پشت سرت داد زد: «کاپشن بپوش! سرما خوردی‌ها!» اما تو رفته بودی. آن شب، خانه گرم شد و تو با یک کلید و یک داستان، بیرون ایستاده بودی.";
-    $("endStats").innerHTML = "زمان فرار: "+fa(m)+":"+fa(String(s).padStart(2,"0"))+"<br>دمای بدن: "+fa(Math.round(S.temp))+"°<br>کلید: پیدا شد • بخاری: روشن شد";
-    win.classList.add("on");
-  } else {
-    caught.classList.add("on");
-  }
-}
-
-let last = performance.now();
-function frame(now){
-  requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now-last)/1000); last=now;
-  if(S.mode==="play") update(dt);
-  render();
-}
-function update(dt){
-  S.elapsed += dt;
-  camera.rotation.y = S.yaw; camera.rotation.x = S.pitch;
-  let mx=0, mz=0;
-  if(keys.KeyW) mz -= 1; if(keys.KeyS) mz += 1;
-  if(keys.KeyA) mx -= 1; if(keys.KeyD) mx += 1;
-  if(isTouch && joyId!==null){ mx += joyX; mz += joyY; }
-  const len = Math.hypot(mx,mz);
-  if(len>1){ mx/=len; mz/=len; }
-  const speed = (S.sprint && len>0) ? 4.4 : 2.5;
-  const sin=Math.sin(S.yaw), cos=Math.cos(S.yaw);
-  const vx = (mx*cos - mz*sin), vz = (-mx*sin - mz*cos);
-  S.px += vx*speed*dt; S.pz += vz*speed*dt;
-  const lim = 0.55;
-  S.px = Math.max(-ROOM.x+lim, Math.min(ROOM.x-lim, S.px));
-  S.pz = Math.max(-ROOM.z+lim, Math.min(ROOM.z-lim, S.pz));
-  if(len>0){ S.bob += dt*(S.sprint?14:9); }
-  camera.position.set(S.px, 1.62 + Math.sin(S.bob)*0.035, S.pz);
-  if(S.heaterOn){ S.temp = Math.min(37, S.temp + dt*0.9); }
-  else { S.temp = Math.max(30, S.temp - dt*0.12); }
-  const coldness = Math.max(0, Math.min(1, (36 - S.temp)/6));
-  frost.style.opacity = (coldness*0.85).toFixed(2);
-  sTemp.textContent = "🌡 "+fa(Math.round(S.temp))+"°";
-  const mm=Math.floor(S.elapsed/60), ss=Math.floor(S.elapsed%60);
-  sTimer.textContent = "⏱ "+fa(String(mm).padStart(2,"0"))+":"+fa(String(ss).padStart(2,"0"));
-  const dx=(x,z)=>Math.hypot(x-S.px, z-S.pz);
-  let h="";
-  if(!S.heaterOn && dx(-4.6,-4.6)<2.2) h="E: روشن کردن بخاری";
-  else if(S.keySpawned && !S.hasKey && dx(keyMesh.position.x, keyMesh.position.z)<1.6) h="E: برداشتن کلید";
-  else if(dx(0,-5.8)<2.0) h="E: در خروجی";
-  hint.style.display = h ? "block":"none"; hint.textContent = h;
-  if(keyMesh.visible){ keyMesh.rotation.y += dt*2; keyMesh.position.y += Math.sin(S.elapsed*3)*0.0008; }
-  if(S.inspectorOn && S.elapsed>=S.spawnAt){
-    const ix = inspector.position.x, iz = inspector.position.z;
-    let tx=S.px-ix, tz=S.pz-iz; const d=Math.hypot(tx,tz)||1;
-    const sp = S.sprint ? S.insSpeed*1.35 : S.insSpeed;
-    inspector.position.x += (tx/d)*sp*dt;
-    inspector.position.z += (tz/d)*sp*dt;
-    inspector.position.y = Math.abs(Math.sin(S.elapsed*7))*0.05;
-    inspector.lookAt(S.px, 1.4, S.pz);
-    if(S.elapsed > S.spawnAt+5 && d<1.25){ endGame(false); }
-  }
-}
-function render(){
-  if(S.mode==="menu"){
-    const t = performance.now()/1000;
-    camera.position.set(Math.sin(t*0.12)*2.2, 1.55, 2.0 + Math.cos(t*0.09)*0.6);
-    camera.lookAt(-3.6, 1.35, -3.6);
-  }
-  renderer.render(scene, camera);
-}
-
-addEventListener("resize", ()=>{
-  camera.aspect = window.innerWidth/window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-requestAnimationFrame(frame);
-})();
-</script>
+<script type="module" src="./game.js"></script>
 </body>
 </html>
