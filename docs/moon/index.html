@@ -12,60 +12,60 @@
     font-family:Vazirmatn,Tahoma,sans-serif;color:#eef3fb;user-select:none;overscroll-behavior:none}
   #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#02040a}
   #frame{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;
-    background:#04060c;box-shadow:0 0 80px rgba(0,0,0,.8);font-size:22px;touch-action:none}
+    background:#04060c;box-shadow:0 0 80px rgba(0,0,0,.8);font-size:14px;touch-action:none}
   #stage:fullscreen #frame{width:min(100vw,177.78vh);height:min(56.25vw,100vh)}
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
   .layer{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
-    gap:.9em;padding:1.2em;text-align:center;z-index:10}
+    gap:.6em;padding:.8em;text-align:center;z-index:10;overflow:hidden}
   .layer.on{display:flex}
   .dim{background:radial-gradient(80% 80% at 50% 45%,rgba(6,10,20,.55),rgba(2,4,10,.9))}
-  .title{font-weight:900;line-height:1;font-size:4.4em;color:#fff3dc;text-shadow:0 0 0.6em rgba(140,190,255,.45),0 0.1em 0.4em rgba(0,0,0,.8)}
-  .title span{display:block;font-size:.28em;font-weight:600;letter-spacing:.32em;color:#9fc0e8;margin-top:.8em}
-  .sub{font-size:.92em;color:#a9bdd8;line-height:2}
-  .btns{display:flex;flex-direction:column;gap:.5em;width:min(72%,18em);margin-top:.3em}
-  .btn{font-family:inherit;font-size:1.02em;font-weight:700;color:#eaf2ff;padding:.72em 1.1em;border-radius:.8em;
+  .title{font-weight:900;line-height:1;font-size:3.2em;color:#fff3dc;text-shadow:0 0 0.6em rgba(140,190,255,.45),0 0.1em 0.4em rgba(0,0,0,.8)}
+  .title span{display:block;font-size:.28em;font-weight:600;letter-spacing:.3em;color:#9fc0e8;margin-top:.8em}
+  .sub{font-size:.9em;color:#a9bdd8;line-height:1.9}
+  .btns{display:flex;flex-direction:column;gap:.45em;width:min(72%,18em);margin-top:.3em}
+  .btn{font-family:inherit;font-size:1em;font-weight:700;color:#eaf2ff;padding:.62em 1.1em;border-radius:.8em;
     border:1px solid rgba(150,200,255,.28);background:linear-gradient(180deg,rgba(28,44,74,.86),rgba(10,18,34,.9));
     cursor:pointer;transition:transform .12s,background .2s,border-color .2s;display:flex;align-items:center;justify-content:center;gap:.5em}
   .btn:hover,.btn:focus-visible{border-color:rgba(255,214,140,.7);background:linear-gradient(180deg,rgba(60,52,38,.9),rgba(22,20,16,.92));transform:translateY(-.06em);outline:none}
   .btn.primary{background:linear-gradient(180deg,#ffd98a,#e6a13c);border-color:#ffe9b8;color:#1b1206;box-shadow:0 .5em 1.4em rgba(230,161,60,.3)}
-  .btn.small{font-size:.85em;padding:.55em .9em}
+  .btn.small{font-size:.85em;padding:.5em .9em}
   .row{display:flex;gap:.6em}
-  .panel{background:rgba(8,14,26,.94);border:1px solid rgba(150,200,255,.22);border-radius:1em;padding:1.2em 1.4em;
-    width:min(86%,30em);box-shadow:0 1.5em 3em rgba(0,0,0,.7)}
-  .panel h2{font-size:1.35em;color:#ffe0a8;margin-bottom:.6em}
-  .panel p,.panel li{font-size:.85em;line-height:2;color:#c3d4ea;text-align:right}
+  .panel{background:rgba(8,14,26,.94);border:1px solid rgba(150,200,255,.22);border-radius:1em;padding:1em 1.3em;
+    width:min(88%,32em);box-shadow:0 1.5em 3em rgba(0,0,0,.7)}
+  .panel h2{font-size:1.25em;color:#ffe0a8;margin-bottom:.4em}
+  .panel p,.panel li{font-size:.8em;line-height:1.85;color:#c3d4ea;text-align:right}
   .panel ul{padding-right:1.2em}
-  .set-row{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.55em 0;border-bottom:1px solid rgba(150,200,255,.12)}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:.45em 0;border-bottom:1px solid rgba(150,200,255,.12)}
   .set-row:last-of-type{border-bottom:0}
-  .set-row b{font-size:.86em;font-weight:600}
-  input[type=range]{width:9em;accent-color:#ffc76a}
+  .set-row b{font-size:.85em;font-weight:600}
+  input[type=range]{width:8em;accent-color:#ffc76a}
   #hud{position:absolute;inset:0;z-index:6;display:none;pointer-events:none}
   #hud.on{display:block}
-  .hud-top{position:absolute;top:.7em;left:.8em;right:.8em;display:flex;justify-content:space-between;align-items:flex-start}
-  .pill{background:rgba(6,12,24,.62);border:1px solid rgba(150,200,255,.22);border-radius:.7em;padding:.35em .75em;
-    font-size:.82em;backdrop-filter:blur(4px);display:flex;align-items:center;gap:.45em}
+  .hud-top{position:absolute;top:.6em;left:.7em;right:.7em;display:flex;justify-content:space-between;align-items:flex-start}
+  .pill{background:rgba(6,12,24,.62);border:1px solid rgba(150,200,255,.22);border-radius:.7em;padding:.3em .7em;
+    font-size:.8em;backdrop-filter:blur(4px);display:flex;align-items:center;gap:.45em}
   .pill b{color:#ffd98a;font-size:1.1em}
-  .hearts{display:flex;gap:.28em}
-  .hearts svg{width:1.25em;height:1.25em;filter:drop-shadow(0 .05em .12em rgba(0,0,0,.6))}
+  .hearts{display:flex;gap:.28em;align-items:center}
+  .hearts svg{width:1.3em;height:1.3em;filter:drop-shadow(0 .05em .12em rgba(0,0,0,.6))}
   .hearts .off path{fill:#2b3446}
   .hearts path{fill:#ff6b7f}
-  #combo{position:absolute;left:50%;top:2.6em;transform:translateX(-50%);font-size:1.05em;font-weight:800;
-    color:#ffe6a8;text-shadow:0 0 .5em rgba(255,200,90,.6);opacity:0;transition:opacity .2s}
+  #combo{position:absolute;left:50%;top:2.4em;transform:translateX(-50%);font-size:1em;font-weight:800;
+    color:#ffe6a8;text-shadow:0 0 .5em rgba(255,200,90,.6);opacity:0;transition:opacity .2s;white-space:nowrap}
   #combo.on{opacity:1}
-  #toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);font-size:2.1em;font-weight:900;
-    color:#fff3dc;text-shadow:0 0 .7em rgba(150,200,255,.55);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+  #toast{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.9);font-size:2em;font-weight:900;
+    color:#fff3dc;text-shadow:0 0 .7em rgba(150,200,255,.55);opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}
   #toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-  #pauseBtn{position:absolute;left:50%;top:.7em;transform:translateX(-50%);width:2.1em;height:2.1em;border-radius:50%;
+  #pauseBtn{position:absolute;left:.7em;bottom:.6em;width:2.2em;height:2.2em;border-radius:50%;
     background:rgba(6,12,24,.62);border:1px solid rgba(150,200,255,.22);color:#dfe9f8;display:grid;place-items:center;
     pointer-events:auto;cursor:pointer;font-size:.9em}
   #pauseBtn i,#pauseBtn i::before{display:block;width:.16em;height:.7em;background:#dfe9f8;border-radius:.1em;content:''}
   #pauseBtn i{position:relative;left:-.13em}
   #pauseBtn i::before{position:absolute;left:.3em;top:0}
-  .ends{font-size:1.1em}
-  .endTitle{font-size:2.5em;font-weight:900;color:#ffe0a8}
-  .statRow{display:flex;gap:.7em;justify-content:center;margin:.3em 0 .2em}
-  .stat{background:rgba(10,18,34,.8);border:1px solid rgba(150,200,255,.2);border-radius:.7em;padding:.45em .9em;font-size:.8em;color:#9fb4cf}
-  .stat b{display:block;font-size:1.35em;color:#ffe6b6;margin-top:.15em}
+  .ends{font-size:1em}
+  .endTitle{font-size:2em;font-weight:900;color:#ffe0a8}
+  .statRow{display:flex;gap:.6em;justify-content:center;margin:.3em 0 .2em}
+  .stat{background:rgba(10,18,34,.8);border:1px solid rgba(150,200,255,.2);border-radius:.7em;padding:.4em .8em;font-size:.78em;color:#9fb4cf}
+  .stat b{display:block;font-size:1.3em;color:#ffe6b6;margin-top:.15em}
 </style>
 </head>
 <body>
@@ -84,7 +84,7 @@
   </div>
   <div id="menu" class="layer on">
     <div class="title">مهتاب<span>سفر شبانه بر دریاچه</span></div>
-    <div class="sub">قایق را روی آب هدایت کن، ستاره‌ها را جمع کن و از سنگ‌ها جا خالی بده.</div>
+    <div class="sub">قایق را تا کنار ستاره‌ها بران و از سنگ‌ها جا خالی بده.</div>
     <div class="btns">
       <button class="btn primary" data-a="start">شروع سفر</button>
       <button class="btn" data-a="help">راهنمای سفر</button>
@@ -99,18 +99,18 @@
     <li>سنگ‌های تیره یک جان کم می‌کنند. سه جان داری.</li>
     <li>ماهی نورانی کمیاب است: امتیاز زیاد و یک جان تازه.</li>
     <li>هر چه جلوتر بروی، دریاچه تندتر و شلوغ‌تر می‌شود.</li></ul>
-    <button class="btn primary small" data-a="close" style="margin-top:.9em;width:100%">فهمیدم</button></div></div>
+    <button class="btn primary small" data-a="close" style="margin-top:.8em;width:100%">فهمیدم</button></div></div>
   <div id="settings" class="layer dim"><div class="panel"><h2>تنظیمات</h2>
     <div class="set-row"><b>موسیقی</b><input id="mus" type="range" min="0" max="100" value="60"></div>
     <div class="set-row"><b>افکت صوتی</b><input id="sfx" type="range" min="0" max="100" value="80"></div>
     <div class="set-row"><b>کیفیت گرافیک</b><div class="row"><button class="btn small" data-q="low">سبک</button><button class="btn small" data-q="high">بالا</button></div></div>
-    <button class="btn primary small" data-a="close" style="margin-top:.9em;width:100%">بستن</button></div></div>
+    <button class="btn primary small" data-a="close" style="margin-top:.8em;width:100%">بستن</button></div></div>
   <div id="pause" class="layer dim"><div class="panel ends"><div class="endTitle">توقف</div>
-    <div class="sub" style="margin:.4em 0 .8em">دریاچه منتظر توست.</div>
+    <div class="sub" style="margin:.3em 0 .7em">دریاچه منتظر توست.</div>
     <div class="btns" style="width:100%"><button class="btn primary" data-a="resume">ادامه</button><button class="btn" data-a="start">شروع مجدد</button><button class="btn" data-a="menu">بازگشت به منو</button></div></div></div>
   <div id="over" class="layer dim"><div class="panel ends"><div class="endTitle">سفر تمام شد</div>
     <div class="statRow"><div class="stat">امتیاز<b id="oScore">۰</b></div><div class="stat">رکورد<b id="oBest">۰</b></div><div class="stat">ستاره‌ها<b id="oStars">۰</b></div></div>
-    <div class="btns" style="width:100%;margin-top:.6em"><button class="btn primary" data-a="start">دوباره برو</button><button class="btn" data-a="menu">بازگشت به منو</button></div></div></div>
+    <div class="btns" style="width:100%;margin-top:.5em"><button class="btn primary" data-a="start">دوباره برو</button><button class="btn" data-a="menu">بازگشت به منو</button></div></div></div>
 </div>
 </div>
 <script type="module" src="./game.js"></script>
